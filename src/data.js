@@ -5,6 +5,7 @@ import {
 // ─── Informations personnelles ───────────────────────────────────────────────
 export const personalInfo = {
   name: 'Zineb El Khalifi',
+  nameArabic: 'زينب الخليفي',
   title: 'Étudiante ingénieure ISIC | Développement Web & Backend | Intelligence Artificielle',
   tagline: 'Je conçois des applications web et des solutions d\'IA utiles, de l\'idée à la mise en production.',
   location: 'Casablanca, Maroc',
@@ -14,6 +15,8 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/zineb-e-865826288/',
   cvPath: '/cv-zineb-el-khalifi.pdf',
   profilePhoto: '/photo-zineb.webp',
+  portraitPhoto: '/photo-zineb-portrait.webp',
+  intro: "Étudiante ingénieure ISIC à l'ENSA El Jadida. Je conçois des applications web et des outils d'intelligence artificielle, de l'idée à la mise en production.",
   stageInfo: 'Disponible pour un stage PFE – février 2027',
 };
 
@@ -29,7 +32,7 @@ export const aboutText = `Étudiante en cycle ingénieur Systèmes d'Information
 
 export const keyFigures = [
   { number: '2', label: 'Stages réalisés' },
-  { number: '5+', label: 'Projets livrés' },
+  { number: 'projets', label: 'Projets réalisés' }, // nombre calculé à partir de la liste des projets
   { number: '15+', label: 'Technologies' },
 ];
 

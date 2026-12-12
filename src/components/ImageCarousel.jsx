@@ -140,7 +140,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
             <span className="w-3 h-3 rounded-full bg-[#27c93f]/80 border border-[#1aab29]" />
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-md bg-white/70 dark:bg-dark-card/70 text-xs text-dark/60 dark:text-gray-400 font-mono max-w-[280px] truncate border border-dark/5 dark:border-white/5">
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-md bg-white/70 dark:bg-dark-card/70 text-xs text-dark/60 dark:text-parchment/60 font-mono max-w-[280px] truncate border border-dark/5 dark:border-white/5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent dark:bg-dark-accent" />
             <span className="truncate">{currentImage.title || projectTitle}</span>
           </div>
@@ -152,7 +152,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
             <button
               type="button"
               onClick={() => setIsZoomed(!isZoomed)}
-              className="p-1.5 rounded-lg hover:bg-dark/10 dark:hover:bg-white/10 text-dark/60 dark:text-gray-300 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-dark/10 dark:hover:bg-white/10 text-dark/60 dark:text-parchment/75 transition-colors"
               aria-label={isZoomed ? 'Réduire la vue' : 'Agrandir en plein écran'}
               title="Agrandir l'image"
             >
@@ -163,15 +163,15 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
 
         {/* Zone d'affichage de l'image */}
         <div
-          className="relative bg-white dark:bg-dark-card min-h-[260px] sm:min-h-[340px] md:min-h-[420px] max-h-[58vh] flex items-center justify-center p-2 sm:p-4 select-none"
+          className="relative bg-cream dark:bg-dark-card min-h-[260px] sm:min-h-[340px] md:min-h-[420px] max-h-[58vh] flex items-center justify-center p-2 sm:p-4 select-none"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
           {/* Image ou message d'erreur */}
           {hasError ? (
-            <div className="flex flex-col items-center justify-center py-16 text-center text-dark/50 dark:text-gray-400">
-              <ImageOff size={42} className="mb-3 text-dark/30 dark:text-white/20" />
+            <div className="flex flex-col items-center justify-center py-16 text-center text-dark/50 dark:text-parchment/60">
+              <ImageOff size={42} className="mb-3 text-dark/30 dark:text-parchment/20" />
               <p className="font-medium text-sm">Image indisponible</p>
               <p className="text-xs text-dark/40 dark:text-gray-500 mt-1">
                 La capture n'a pas pu être chargée.
@@ -209,7 +209,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
               <button
                 type="button"
                 onClick={goToPrev}
-                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-dark-card/80 text-dark dark:text-white shadow-md hover:bg-white dark:hover:bg-dark-card hover:scale-105 active:scale-95 transition-all border border-dark/10 dark:border-white/10 z-10"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-dark-card/80 text-dark dark:text-parchment shadow-md hover:bg-cream dark:hover:bg-dark-card hover:scale-105 active:scale-95 transition-all border border-dark/10 dark:border-white/10 z-10"
                 aria-label="Image précédente"
               >
                 <ChevronLeft size={20} />
@@ -217,7 +217,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
               <button
                 type="button"
                 onClick={goToNext}
-                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-dark-card/80 text-dark dark:text-white shadow-md hover:bg-white dark:hover:bg-dark-card hover:scale-105 active:scale-95 transition-all border border-dark/10 dark:border-white/10 z-10"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-white/80 dark:bg-dark-card/80 text-dark dark:text-parchment shadow-md hover:bg-cream dark:hover:bg-dark-card hover:scale-105 active:scale-95 transition-all border border-dark/10 dark:border-white/10 z-10"
                 aria-label="Image suivante"
               >
                 <ChevronRight size={20} />
@@ -231,7 +231,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
       {(currentImage.title || currentImage.caption || currentImage.description) && (
         <div className="p-4 rounded-xl bg-cream/50 dark:bg-dark-bg/60 border border-dark/5 dark:border-white/5 space-y-1.5">
           {currentImage.title && (
-            <h4 className="font-heading text-base font-bold text-dark dark:text-white">
+            <h4 className="font-heading text-base font-bold text-dark dark:text-parchment">
               {currentImage.title}
             </h4>
           )}
@@ -241,7 +241,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
             </p>
           )}
           {currentImage.description && (
-            <p className="text-xs sm:text-sm leading-relaxed text-dark/70 dark:text-gray-300">
+            <p className="text-xs sm:text-sm leading-relaxed text-dark/70 dark:text-parchment/75">
               {currentImage.description}
             </p>
           )}
@@ -250,7 +250,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
               {currentImage.tags.map((tag, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white dark:bg-dark-card text-dark/60 dark:text-gray-400 border border-dark/5 dark:border-white/5"
+                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-cream dark:bg-dark-card text-dark/60 dark:text-parchment/60 border border-dark/5 dark:border-white/5"
                 >
                   {tag}
                 </span>
@@ -263,7 +263,7 @@ export default function ImageCarousel({ images = [], projectTitle = '' }) {
       {/* Bandelette de miniatures cliquables */}
       {total > 1 && (
         <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs text-dark/50 dark:text-gray-400">
+          <div className="flex items-center gap-1.5 text-xs text-dark/50 dark:text-parchment/60">
             <Layers size={13} />
             <span>Toutes les captures ({total})</span>
           </div>

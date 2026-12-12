@@ -1,170 +1,108 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { navLinks } from '../data';
+import { navLinks, personalInfo } from '../data';
 
 export default function Navbar({ isDark, toggleTheme }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [ouvert, setOuvert] = useState(false);
+  const [defile, setDefile] = useState(false);
+  const [actif, setActif] = useState('hero');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-
-      // Detect active section
-      const sections = navLinks.map(link => link.href.replace('#', ''));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(sections[i]);
-            break;
-          }
+    const surDefilement = () => {
+      setDefile(window.scrollY > 20);
+      const ids = navLinks.map((l) => l.href.slice(1));
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ids[i]);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActif(ids[i]);
+          break;
         }
       }
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    surDefilement();
+    window.addEventListener('scroll', surDefilement, { passive: true });
+    return () => window.removeEventListener('scroll', surDefilement);
   }, []);
 
-  const handleNavClick = (href) => {
-    setIsOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const liens = navLinks.filter((l) => l.href !== '#hero');
+
+  const boutonTheme = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="p-2.5 rounded-full text-dark/75 dark:text-parchment/75 hover:bg-dark/5 dark:hover:bg-parchment/10 transition-colors"
+      aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+    >
+      {isDark ? <Sun size={19} /> : <Moon size={19} />}
+    </button>
+  );
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'glass bg-cream/80 dark:bg-dark-bg/80 shadow-lg'
-          : 'bg-transparent'
-      }`}
-      role="navigation"
+    <nav
       aria-label="Navigation principale"
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        defile || ouvert
+          ? 'bg-cream/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-dark/10 dark:border-parchment/10'
+          : 'bg-transparent border-b border-transparent'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a
-            href="#hero"
-            onClick={(e) => { e.preventDefault(); handleNavClick('#hero'); }}
-            className="font-heading font-bold text-xl md:text-2xl gradient-text hover:opacity-80 transition-opacity"
-          >
-            Z.EK
-          </a>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between">
+        <a href="#hero" className="font-display font-bold text-lg tracking-[-0.02em] text-dark dark:text-parchment" onClick={() => setOuvert(false)}>
+          {personalInfo.name}
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const sectionId = link.href.replace('#', '');
-              const isActive = activeSection === sectionId;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'text-accent dark:text-dark-accent bg-accent/10'
-                      : 'text-dark/70 dark:text-gray-300 hover:text-accent dark:hover:text-dark-accent hover:bg-accent/5'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-
-            {/* Theme toggle */}
-            <button
-              onClick={toggleTheme}
-              className="ml-3 p-2 rounded-full hover:bg-accent/10 transition-colors"
-              aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
-            >
-              <motion.div
-                key={isDark ? 'moon' : 'sun'}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.3 }}
+        <div className="hidden lg:flex items-center gap-1">
+          {liens.map((l) => {
+            const estActif = actif === l.href.slice(1);
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={estActif ? 'true' : undefined}
+                className={`px-3 py-2 text-[15px] font-medium transition-colors ${
+                  estActif
+                    ? 'text-accent dark:text-dark-accent'
+                    : 'text-dark/70 dark:text-parchment/65 hover:text-dark dark:hover:text-parchment'
+                }`}
               >
-                {isDark ? (
-                  <Sun size={20} className="text-yellow-400" />
-                ) : (
-                  <Moon size={20} className="text-dark/70" />
-                )}
-              </motion.div>
-            </button>
-          </div>
+                {l.label}
+              </a>
+            );
+          })}
+          <span className="ml-2">{boutonTheme}</span>
+        </div>
 
-          {/* Mobile: theme toggle + hamburger */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-accent/10 transition-colors"
-              aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
-            >
-              {isDark ? (
-                <Sun size={18} className="text-yellow-400" />
-              ) : (
-                <Moon size={18} className="text-dark/70" />
-              )}
-            </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg hover:bg-accent/10 transition-colors"
-              aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              aria-expanded={isOpen}
-            >
-              {isOpen ? (
-                <X size={24} className="text-dark dark:text-white" />
-              ) : (
-                <Menu size={24} className="text-dark dark:text-white" />
-              )}
-            </button>
-          </div>
+        <div className="flex lg:hidden items-center gap-1">
+          {boutonTheme}
+          <button
+            type="button"
+            onClick={() => setOuvert((o) => !o)}
+            className="p-2.5 rounded-full text-dark dark:text-parchment hover:bg-dark/5 dark:hover:bg-parchment/10"
+            aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={ouvert}
+            aria-controls="menu-mobile"
+          >
+            {ouvert ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass bg-cream/95 dark:bg-dark-bg/95 border-t border-accent/10"
-          >
-            <div className="px-4 py-4 space-y-1">
-              {navLinks.map((link) => {
-                const sectionId = link.href.replace('#', '');
-                const isActive = activeSection === sectionId;
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${
-                      isActive
-                        ? 'text-accent bg-accent/10'
-                        : 'text-dark/70 dark:text-gray-300 hover:text-accent hover:bg-accent/5'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+      {ouvert && (
+        <div id="menu-mobile" className="lg:hidden border-t border-dark/10 dark:border-parchment/10 px-5 pb-5 pt-2">
+          {liens.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOuvert(false)}
+              className={`block py-3 font-display text-2xl font-semibold tracking-[-0.02em] ${
+                actif === l.href.slice(1) ? 'text-accent dark:text-dark-accent' : 'text-dark dark:text-parchment'
+              }`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </nav>
   );
 }

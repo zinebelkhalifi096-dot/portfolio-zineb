@@ -94,16 +94,16 @@ export default function ProjectModal({ project, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.95, y: shouldReduceMotion ? 0 : 16 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: 'easeOut' }}
-        className="bg-white dark:bg-dark-card rounded-2xl sm:rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-dark/10 dark:border-white/10 flex flex-col focus:outline-none"
+        className="bg-cream dark:bg-dark-card rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-dark/10 dark:border-white/10 flex flex-col focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête de la modale */}
-        <div className="sticky top-0 z-20 bg-white/95 dark:bg-dark-card/95 backdrop-blur-md px-5 sm:px-8 py-5 border-b border-dark/5 dark:border-white/5 flex items-start justify-between gap-4">
+        <div className="sticky top-0 z-20 bg-cream/95 dark:bg-dark-card/95 backdrop-blur-md px-5 sm:px-8 py-5 border-b border-dark/5 dark:border-white/5 flex items-start justify-between gap-4">
           <div className="space-y-1.5 flex-1 pr-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <h3
                 id="modal-project-title"
-                className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-dark dark:text-white"
+                className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-dark dark:text-parchment"
               >
                 {project.title}
               </h3>
@@ -113,7 +113,7 @@ export default function ProjectModal({ project, onClose }) {
                 </span>
               )}
               {project.badge && (
-                <span className="px-2.5 py-0.5 rounded-full bg-mint/20 dark:bg-dark-mint/20 text-dark/70 dark:text-gray-300 text-xs font-medium">
+                <span className="px-2.5 py-0.5 rounded-full bg-mint/20 dark:bg-dark-mint/20 text-dark/70 dark:text-parchment/75 text-xs font-medium">
                   {project.badge}
                 </span>
               )}
@@ -121,7 +121,7 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Rôle éventuel */}
             {isRoleVisible && (
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm text-dark/60 dark:text-gray-400 font-medium">
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm text-dark/60 dark:text-parchment/60 font-medium">
                 <UserCheck size={15} className="text-accent dark:text-dark-accent flex-shrink-0" />
                 <span>Rôle : {project.role}</span>
               </div>
@@ -132,7 +132,7 @@ export default function ProjectModal({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 sm:p-2.5 rounded-full bg-dark/5 dark:bg-white/5 hover:bg-dark/10 dark:hover:bg-white/10 text-dark/60 dark:text-gray-300 transition-colors flex-shrink-0"
+            className="p-2 sm:p-2.5 rounded-full bg-dark/5 dark:bg-white/5 hover:bg-dark/10 dark:hover:bg-white/10 text-dark/60 dark:text-parchment/75 transition-colors flex-shrink-0"
             aria-label="Fermer la boîte de dialogue"
           >
             <X size={20} />
@@ -144,7 +144,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Résumé du projet */}
           {summaryText && (
             <div className="space-y-2">
-              <p className="text-sm sm:text-base leading-relaxed text-dark/75 dark:text-gray-300 whitespace-pre-line">
+              <p className="text-sm sm:text-base leading-relaxed text-dark/75 dark:text-parchment/75 whitespace-pre-line">
                 {summaryText}
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function ProjectModal({ project, onClose }) {
               <ImageCarousel images={project.images} projectTitle={project.title} />
             </div>
           ) : (
-            <div className="p-6 rounded-2xl bg-cream/40 dark:bg-dark-bg/40 border border-dark/5 dark:border-white/5 text-center text-dark/50 dark:text-gray-400">
+            <div className="p-6 rounded-2xl bg-cream/40 dark:bg-dark-bg/40 border border-dark/5 dark:border-white/5 text-center text-dark/50 dark:text-parchment/60">
               <Sparkles size={28} className="mx-auto mb-2 text-accent/50 dark:text-dark-accent/50" />
               <p className="text-sm font-medium">Projet documenté</p>
               <p className="text-xs text-dark/40 dark:text-gray-500 mt-0.5">
@@ -175,7 +175,7 @@ export default function ProjectModal({ project, onClose }) {
                 {project.tags.map((tag, i) => (
                   <span
                     key={i}
-                    className="px-3 py-1 rounded-full text-xs sm:text-sm bg-cream dark:bg-dark-bg text-dark/70 dark:text-gray-300 border border-dark/5 dark:border-white/10"
+                    className="px-3 py-1 rounded-full text-xs sm:text-sm bg-cream dark:bg-dark-bg text-dark/70 dark:text-parchment/75 border border-dark/5 dark:border-white/10"
                   >
                     {tag}
                   </span>
@@ -215,7 +215,7 @@ export default function ProjectModal({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-full text-sm font-medium text-dark/60 dark:text-gray-400 hover:text-dark dark:hover:text-white hover:bg-dark/5 dark:hover:bg-white/5 transition-colors ml-auto"
+            className="px-5 py-2.5 rounded-full text-sm font-medium text-dark/60 dark:text-parchment/60 hover:text-dark dark:hover:text-white hover:bg-dark/5 dark:hover:bg-white/5 transition-colors ml-auto"
           >
             Fermer
           </button>

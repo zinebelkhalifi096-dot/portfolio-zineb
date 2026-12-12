@@ -1,182 +1,117 @@
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowDown, Download, Send } from 'lucide-react';
-import { personalInfo, typingTitles } from '../data';
-import { useTypingEffect } from '../hooks/useTypingEffect';
-import { fadeInUp, fadeIn } from '../utils/animations';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Download, Github, Linkedin, Mail } from 'lucide-react';
+import { personalInfo } from '../data';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
-  const typedText = useTypingEffect(typingTitles, 100, 50, 2000);
+  const reduce = useReducedMotion();
+  // Une seule séquence d'arrivée : le texte monte, l'arche se dresse, la photo apparaît.
+  const rise = (delay) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 28 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay, ease: EASE },
+        };
 
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [prenom, ...reste] = personalInfo.name.split(' ');
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
-      aria-label="Section d'accueil"
-    >
-      {/* Decorative blobs */}
-      <div className="blob w-72 h-72 md:w-96 md:h-96 bg-accent top-10 -right-20 animate-float" />
-      <div className="blob w-64 h-64 md:w-80 md:h-80 bg-mint bottom-20 -left-16 animate-float" style={{ animationDelay: '2s' }} />
-      <div className="blob w-48 h-48 bg-accent/50 top-1/2 left-1/3 animate-pulse-soft" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
-          {/* Text content */}
-          <motion.div
-            className="flex-1 text-center lg:text-left"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: { staggerChildren: 0.15 },
-              },
-            }}
+    <section id="hero" aria-label="Présentation" className="relative pt-28 md:pt-36 pb-0 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-6 items-end">
+        {/* Texte */}
+        <div className="pb-2 md:pb-24">
+          <motion.p
+            {...rise(0.05)}
+            className="flex items-center gap-2.5 text-sm font-medium text-dark/70 dark:text-parchment/70 mb-8"
           >
-            {/* Stage badge */}
-            <motion.div variants={fadeInUp} className="mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 dark:bg-dark-accent/15 text-accent dark:text-dark-accent text-sm font-medium border border-accent/20 dark:border-dark-accent/20">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-soft" />
-                {personalInfo.stageInfo}
-              </span>
-            </motion.div>
+            <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
+              <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 animate-ping" />
+              <span className="relative w-2.5 h-2.5 rounded-full bg-emerald-500" />
+            </span>
+            {personalInfo.stageInfo}
+          </motion.p>
 
-            {/* Name */}
-            <motion.h1
-              variants={fadeInUp}
-              className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-dark dark:text-white leading-tight mb-4"
-            >
-              {personalInfo.name.split(' ').map((word, i) => (
-                <span key={i}>
-                  {i === 0 ? word : <span className="gradient-text"> {word}</span>}
-                </span>
-              ))}
-            </motion.h1>
-
-            {/* Typing effect */}
-            <motion.div variants={fadeInUp} className="mb-6">
-              <p className="font-heading text-xl sm:text-2xl md:text-3xl text-dark/70 dark:text-gray-300 font-medium h-10">
-                {typedText}
-                <span className="typing-cursor" />
-              </p>
-            </motion.div>
-
-            {/* Tagline */}
-            <motion.p
-              variants={fadeInUp}
-              className="text-lg md:text-xl text-dark/60 dark:text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
-            >
-              {personalInfo.tagline}
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8"
-            >
-              <button
-                onClick={scrollToProjects}
-                className="btn-gradient px-6 py-3 rounded-full text-white font-semibold flex items-center gap-2"
-              >
-                <ArrowDown size={18} />
-                Voir mes projets
-              </button>
-              <a
-                href={personalInfo.cvPath}
-                download
-                className="btn-outline px-6 py-3 rounded-full font-semibold flex items-center gap-2 dark:border-dark-accent dark:text-dark-accent dark:hover:bg-dark-accent dark:hover:text-white"
-              >
-                <Download size={18} />
-                Télécharger mon CV
-              </a>
-              <button
-                onClick={scrollToContact}
-                className="px-6 py-3 rounded-full font-semibold text-dark/70 dark:text-gray-300 hover:text-accent dark:hover:text-dark-accent transition-colors flex items-center gap-2 border-2 border-dark/10 dark:border-gray-600 hover:border-accent dark:hover:border-dark-accent"
-              >
-                <Send size={18} />
-                Me contacter
-              </button>
-            </motion.div>
-
-            {/* Social links */}
-            <motion.div
-              variants={fadeInUp}
-              className="flex items-center gap-4 justify-center lg:justify-start"
-            >
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-dark/5 dark:bg-white/5 hover:bg-accent/20 dark:hover:bg-dark-accent/20 transition-colors group"
-                aria-label="GitHub"
-              >
-                <Github size={22} className="text-dark/60 dark:text-gray-400 group-hover:text-accent dark:group-hover:text-dark-accent transition-colors" />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-dark/5 dark:bg-white/5 hover:bg-accent/20 dark:hover:bg-dark-accent/20 transition-colors group"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={22} className="text-dark/60 dark:text-gray-400 group-hover:text-accent dark:group-hover:text-dark-accent transition-colors" />
-              </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="p-3 rounded-full bg-dark/5 dark:bg-white/5 hover:bg-accent/20 dark:hover:bg-dark-accent/20 transition-colors group"
-                aria-label="Email"
-              >
-                <Mail size={22} className="text-dark/60 dark:text-gray-400 group-hover:text-accent dark:group-hover:text-dark-accent transition-colors" />
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Profile photo */}
-          <motion.div
-            className="flex-shrink-0"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+          <motion.h1
+            {...rise(0.12)}
+            className="font-display font-extrabold text-dark dark:text-parchment leading-[0.86] tracking-[-0.045em] text-[clamp(3.6rem,10.5vw,8.75rem)]"
+            style={{ fontVariationSettings: '"wdth" 88' }}
           >
-            <div className="relative">
-              <div className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white/50 dark:border-dark-card/50 relative z-10">
-                {personalInfo.profilePhoto ? (
-                  <img
-                    src={personalInfo.profilePhoto}
-                    alt={`Photo de ${personalInfo.name}`}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  /* Placeholder – À REMPLACER par une vraie photo */
-                  <div className="profile-placeholder w-full h-full flex items-center justify-center">
-                    <span className="text-white text-6xl font-heading font-bold">ZE</span>
-                  </div>
-                )}
-              </div>
-              {/* Decorative ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/30 dark:border-dark-accent/30 animate-spin" style={{ animationDuration: '30s' }} />
-              <div className="absolute -inset-4 rounded-full border border-mint/20 dark:border-dark-mint/20" />
+            {prenom}{' '}
+            <br />
+            {reste.join(' ')}
+          </motion.h1>
+
+          <motion.p
+            {...rise(0.2)}
+            lang="ar"
+            dir="rtl"
+            className="inline-block mt-5 font-arabic font-medium text-caramel dark:text-caramel-light text-[clamp(1.9rem,3.8vw,2.9rem)] leading-none"
+          >
+            {personalInfo.nameArabic}
+          </motion.p>
+
+          <motion.p
+            {...rise(0.28)}
+            className="mt-8 max-w-[34rem] text-lg md:text-xl leading-relaxed text-dark/80 dark:text-parchment/80"
+          >
+            {personalInfo.intro}
+          </motion.p>
+
+          <motion.div {...rise(0.36)} className="mt-10 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center px-6 py-3.5 rounded-full bg-accent text-white font-semibold hover:bg-[#2232B5] transition-colors"
+            >
+              Voir mes projets
+            </a>
+            <a
+              href={personalInfo.cvPath}
+              download
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-dark/80 dark:border-parchment/70 text-dark dark:text-parchment font-semibold hover:bg-dark hover:text-cream dark:hover:bg-parchment dark:hover:text-dark-bg transition-colors"
+            >
+              <Download size={18} aria-hidden="true" />
+              Télécharger mon CV
+            </a>
+            <div className="flex items-center gap-1 ml-1">
+              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-3 rounded-full text-dark/70 dark:text-parchment/70 hover:text-accent dark:hover:text-dark-accent transition-colors">
+                <Github size={20} />
+              </a>
+              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 rounded-full text-dark/70 dark:text-parchment/70 hover:text-accent dark:hover:text-dark-accent transition-colors">
+                <Linkedin size={20} />
+              </a>
+              <a href={`mailto:${personalInfo.email}`} aria-label="E-mail" className="p-3 rounded-full text-dark/70 dark:text-parchment/70 hover:text-accent dark:hover:text-dark-accent transition-colors">
+                <Mail size={20} />
+              </a>
             </div>
           </motion.div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <ArrowDown size={24} className="text-accent/50 dark:text-dark-accent/50" />
-      </motion.div>
+        {/* Photo devant une arche bleu Majorelle */}
+        <div className="relative mx-auto w-[min(82vw,400px)] md:w-full md:max-w-[440px] aspect-[3/4]">
+          <motion.div
+            aria-hidden="true"
+            className="arche absolute inset-x-[4%] bottom-0 top-[13%] bg-accent origin-bottom"
+            initial={reduce ? false : { scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 1, delay: 0.15, ease: EASE }}
+          >
+            <div className="arche absolute inset-[14px] bottom-0 border-2 border-b-0 border-white/35" />
+          </motion.div>
+          <motion.img
+            src={personalInfo.portraitPhoto}
+            alt={`Portrait de ${personalInfo.name}`}
+            width="840"
+            height="1120"
+            className="absolute inset-0 w-full h-full object-contain object-bottom"
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
+          />
+        </div>
+      </div>
     </section>
   );
 }
