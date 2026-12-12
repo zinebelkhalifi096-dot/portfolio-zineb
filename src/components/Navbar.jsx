@@ -42,12 +42,12 @@ export default function Navbar({ isDark, toggleTheme }) {
       aria-label="Navigation principale"
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
         defile || ouvert
-          ? 'bg-cream/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-dark/10 dark:border-parchment/10'
+          ? 'bg-cream/85 dark:bg-dark-bg/85 backdrop-blur-md shadow-[0_1px_0_rgba(46,36,51,0.06)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between">
-        <a href="#hero" className="font-display font-bold text-lg tracking-[-0.02em] text-dark dark:text-parchment" onClick={() => setOuvert(false)}>
+        <a href="#hero" className="font-display italic text-xl text-dark dark:text-parchment" onClick={() => setOuvert(false)}>
           {personalInfo.name}
         </a>
 
@@ -59,9 +59,9 @@ export default function Navbar({ isDark, toggleTheme }) {
                 key={l.href}
                 href={l.href}
                 aria-current={estActif ? 'true' : undefined}
-                className={`px-3 py-2 text-[15px] font-medium transition-colors ${
+                className={`px-3.5 py-2 rounded-full text-[15px] font-medium transition-colors ${
                   estActif
-                    ? 'text-accent dark:text-dark-accent'
+                    ? 'text-accent dark:text-dark-accent bg-sand dark:bg-dark-surface'
                     : 'text-dark/70 dark:text-parchment/65 hover:text-dark dark:hover:text-parchment'
                 }`}
               >
@@ -88,13 +88,13 @@ export default function Navbar({ isDark, toggleTheme }) {
       </div>
 
       {ouvert && (
-        <div id="menu-mobile" className="lg:hidden border-t border-dark/10 dark:border-parchment/10 px-5 pb-5 pt-2">
+        <div id="menu-mobile" className="lg:hidden px-5 pb-5 pt-2">
           {liens.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOuvert(false)}
-              className={`block py-3 font-display text-2xl font-semibold tracking-[-0.02em] ${
+              className={`block py-3 font-display text-2xl font-light ${
                 actif === l.href.slice(1) ? 'text-accent dark:text-dark-accent' : 'text-dark dark:text-parchment'
               }`}
             >

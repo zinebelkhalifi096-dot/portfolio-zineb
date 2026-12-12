@@ -1,31 +1,34 @@
 /** @type {import('tailwindcss').Config} */
-// Identité « Majorelle et cacao » : bleu Majorelle pour l'accent,
-// cacao et sable repris de la photo de profil.
+// Identité « Doux et élégant » : rose poudré, lavande, encre prune.
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        cream: '#F6F3EE',        // papier, fond clair
-        sand: '#E7DCCD',         // surfaces claires
-        mint: '#E7DCCD',         // ancien nom, conservé pour les composants existants
-        accent: '#2D3FD3',       // bleu Majorelle
-        caramel: '#94633F',
-        'caramel-light': '#D3A47C',
-        dark: '#2A1914',         // cacao, encre
-        parchment: '#EFE7DC',    // texte en mode sombre
-        'dark-bg': '#16100D',
-        'dark-card': '#211814',
-        'dark-surface': '#2C211C',
-        'dark-accent': '#8E9BFF',
-        'dark-mint': '#D3A47C',
+        cream: '#FBF6F4',        // fond, blanc rosé
+        sand: '#F4E7EC',         // surfaces rose très pâle
+        mint: '#F4E7EC',         // ancien nom, conservé pour les composants existants
+        rose: '#EBC3CF',         // rose poudré (décor)
+        lavande: '#DCD3F3',      // lavande (décor)
+        accent: '#A8456A',       // rose profond (liens, boutons)
+        caramel: '#6B5CA5',      // prune lavande (accent secondaire)
+        'caramel-light': '#C3B6F0',
+        dark: '#2E2433',         // encre prune
+        parchment: '#F3ECEF',    // texte en mode sombre
+        'dark-bg': '#1C1620',
+        'dark-card': '#261E2B',
+        'dark-surface': '#33283A',
+        'dark-accent': '#F2A7BF',
+        'dark-mint': '#C3B6F0',
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
-        heading: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
-        body: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
-        arabic: ['"Reem Kufi"', '"Noto Kufi Arabic"', 'serif'],
+        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        heading: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        body: ['"Figtree Variable"', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        doux: '0 1px 2px rgba(46,36,51,0.04), 0 12px 32px -12px rgba(168,69,106,0.18)',
       },
     },
   },

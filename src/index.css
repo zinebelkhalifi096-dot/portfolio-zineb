@@ -2,13 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Identité « Majorelle et cacao » ─────────────────────────────────────── */
+/* ─── Identité « Doux et élégant » ────────────────────────────────────────── */
 :root {
-  --papier: #F6F3EE;
-  --sable: #E7DCCD;
-  --majorelle: #2D3FD3;
-  --cacao: #2A1914;
-  --caramel: #94633F;
+  --fond: #FBF6F4;
+  --rose: #EBC3CF;
+  --lavande: #DCD3F3;
+  --accent: #A8456A;
+  --encre: #2E2433;
 }
 
 html {
@@ -18,68 +18,79 @@ html {
 }
 
 body {
-  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  font-optical-sizing: auto;
-  background-color: var(--papier);
-  color: var(--cacao);
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  background-color: var(--fond);
+  color: var(--encre);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 .dark body {
-  background-color: #16100D;
-  color: #EFE7DC;
+  background-color: #1C1620;
+  color: #F3ECEF;
+}
+
+/* Titres : serif douce (axe SOFT de Fraunces), graisse légère */
+.font-display,
+.font-heading {
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-optical-sizing: auto;
 }
 
 ::selection {
-  background: var(--majorelle);
-  color: #fff;
+  background: var(--rose);
+  color: var(--encre);
 }
 
-/* Focus clavier visible partout */
 :focus-visible {
-  outline: 2px solid var(--majorelle);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 .dark :focus-visible {
-  outline-color: #8E9BFF;
+  outline-color: #F2A7BF;
 }
 
-/* Champs de formulaire */
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: #8E9BFF;
-  box-shadow: 0 0 0 3px rgba(142, 155, 255, 0.25);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(168, 69, 106, 0.15);
 }
 
-/* ─── Arche de la présentation ────────────────────────────────────────────── */
-.arche {
-  border-radius: 999px 999px 0 0;
+/* Halo pastel derrière la photo */
+.halo {
+  background:
+    radial-gradient(circle at 30% 35%, var(--rose) 0 45%, transparent 46%),
+    radial-gradient(circle at 68% 62%, var(--lavande) 0 45%, transparent 46%);
+}
+.dark .halo {
+  background:
+    radial-gradient(circle at 30% 35%, #5A3446 0 45%, transparent 46%),
+    radial-gradient(circle at 68% 62%, #3F3666 0 45%, transparent 46%);
 }
 
 /* ─── Classes utilisées par la fiche projet ───────────────────────────────── */
 .modal-backdrop {
-  background: rgba(22, 16, 13, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(46, 36, 51, 0.45);
+  backdrop-filter: blur(6px);
 }
 
 .btn-gradient {
-  background: var(--majorelle);
+  background: var(--accent);
   transition: background-color 0.2s ease;
 }
 .btn-gradient:hover {
-  background: #2232B5;
+  background: #8E3558;
 }
 
 .btn-outline {
-  border: 2px solid var(--majorelle);
-  color: var(--majorelle);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn-outline:hover {
-  background-color: var(--majorelle);
+  background-color: var(--accent);
   color: #fff;
 }
 

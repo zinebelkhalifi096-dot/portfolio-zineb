@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import { personalInfo } from '../data';
 
 export default function Contact() {
@@ -18,78 +18,72 @@ export default function Contact() {
   };
 
   const champ =
-    'w-full px-4 py-3 rounded-lg bg-white/[0.06] border border-parchment/20 text-parchment placeholder:text-parchment/35 transition-colors';
+    'w-full px-4 py-3 rounded-2xl bg-cream dark:bg-dark-bg border border-dark/10 dark:border-parchment/15 text-dark dark:text-parchment transition-colors';
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-titre"
-      className="bg-dark dark:bg-dark-card text-parchment py-20 md:py-28"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-16">
-        <div>
-          <h2 id="contact-titre" className="font-display font-bold text-[2rem] md:text-[2.6rem] leading-none tracking-[-0.035em]">
-            Contact
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-parchment/75 max-w-[38ch]">
-            Je cherche un stage de fin d'études à partir de février 2027. Écrivez-moi pour en parler.
-          </p>
-
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="mt-10 inline-block font-display font-bold text-[clamp(1.35rem,3.4vw,2.4rem)] tracking-[-0.03em] text-dark-accent underline decoration-2 underline-offset-[10px] decoration-dark-accent/40 hover:decoration-dark-accent break-all sm:break-normal"
-          >
-            {personalInfo.email}
-          </a>
-
-          <dl className="mt-10 grid sm:grid-cols-2 gap-6 text-[15px]">
+    <section id="contact" aria-labelledby="contact-titre" className="py-20 md:py-28">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="rounded-[36px] p-7 sm:p-10 md:p-14 bg-gradient-to-br from-rose/70 via-sand to-lavande/80 dark:from-[#3A2533] dark:via-dark-card dark:to-[#2A2440]">
+          <div className="grid lg:grid-cols-[1fr_1.05fr] gap-10 lg:gap-14">
             <div>
-              <dt className="text-parchment/55">Téléphone</dt>
-              <dd className="mt-1">
-                <a href={`tel:${personalInfo.phone.replace(/[\s-]/g, '')}`} className="hover:text-dark-accent">
-                  {personalInfo.phone}
+              <h2 id="contact-titre" className="font-display font-light text-[2.4rem] md:text-[3.1rem] leading-[1.05] tracking-[-0.02em] text-dark dark:text-parchment">
+                Contact
+              </h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-dark/75 dark:text-parchment/75 max-w-[36ch]">
+                Je cherche un stage de fin d'études à partir de février 2027. Écrivez-moi pour en parler.
+              </p>
+
+              <ul className="mt-9 space-y-4 text-[15px]">
+                <li>
+                  <a href={`mailto:${personalInfo.email}`} className="inline-flex items-center gap-3 font-semibold text-accent dark:text-dark-accent hover:underline underline-offset-4 break-all">
+                    <span className="p-2.5 rounded-full bg-white/80 dark:bg-dark-bg/60"><Mail size={17} aria-hidden="true" /></span>
+                    {personalInfo.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${personalInfo.phone.replace(/[\s-]/g, '')}`} className="inline-flex items-center gap-3 text-dark dark:text-parchment hover:text-accent dark:hover:text-dark-accent">
+                    <span className="p-2.5 rounded-full bg-white/80 dark:bg-dark-bg/60"><Phone size={17} aria-hidden="true" /></span>
+                    {personalInfo.phone}
+                  </a>
+                </li>
+                <li className="inline-flex items-center gap-3 text-dark dark:text-parchment">
+                  <span className="p-2.5 rounded-full bg-white/80 dark:bg-dark-bg/60"><MapPin size={17} aria-hidden="true" /></span>
+                  {personalInfo.location}
+                </li>
+              </ul>
+
+              <div className="mt-8 flex flex-wrap gap-3 text-[15px] font-semibold">
+                <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-dark-bg/60 text-dark dark:text-parchment hover:text-accent dark:hover:text-dark-accent">
+                  <Github size={17} aria-hidden="true" /> GitHub
                 </a>
-              </dd>
+                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-dark-bg/60 text-dark dark:text-parchment hover:text-accent dark:hover:text-dark-accent">
+                  <Linkedin size={17} aria-hidden="true" /> LinkedIn
+                </a>
+              </div>
             </div>
-            <div>
-              <dt className="text-parchment/55">Ville</dt>
-              <dd className="mt-1">{personalInfo.location}</dd>
-            </div>
-          </dl>
 
-          <div className="mt-10 flex flex-wrap gap-6 text-[15px] font-semibold">
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-dark-accent">
-              <Github size={18} aria-hidden="true" /> GitHub
-            </a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-dark-accent">
-              <Linkedin size={18} aria-hidden="true" /> LinkedIn
-            </a>
+            <form onSubmit={envoyer} className="rounded-[28px] bg-white dark:bg-dark-card p-6 sm:p-8 shadow-doux space-y-5">
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-dark/75 dark:text-parchment/75 mb-2">Nom</label>
+                <input id="contact-name" name="name" type="text" required autoComplete="name" value={form.name} onChange={changer} className={champ} />
+              </div>
+              <div>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-dark/75 dark:text-parchment/75 mb-2">E-mail</label>
+                <input id="contact-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={changer} className={champ} />
+              </div>
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-dark/75 dark:text-parchment/75 mb-2">Message</label>
+                <textarea id="contact-message" name="message" rows={5} required value={form.message} onChange={changer} className={`${champ} resize-y`} />
+              </div>
+              <button type="submit" className="w-full px-7 py-3.5 rounded-full bg-accent text-white font-semibold hover:bg-[#8E3558] transition-colors">
+                Écrire le message dans ma messagerie
+              </button>
+              <p aria-live="polite" className="text-sm text-dark/70 dark:text-parchment/70 min-h-[1.25rem] text-center">
+                {prepare && 'Votre messagerie s’est ouverte avec le message prêt à envoyer.'}
+              </p>
+            </form>
           </div>
         </div>
-
-        <form onSubmit={envoyer} className="space-y-5">
-          <div>
-            <label htmlFor="contact-name" className="block text-sm font-medium text-parchment/75 mb-2">Nom</label>
-            <input id="contact-name" name="name" type="text" required autoComplete="name" value={form.name} onChange={changer} className={champ} />
-          </div>
-          <div>
-            <label htmlFor="contact-email" className="block text-sm font-medium text-parchment/75 mb-2">E-mail</label>
-            <input id="contact-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={changer} className={champ} />
-          </div>
-          <div>
-            <label htmlFor="contact-message" className="block text-sm font-medium text-parchment/75 mb-2">Message</label>
-            <textarea id="contact-message" name="message" rows={5} required value={form.message} onChange={changer} className={`${champ} resize-y`} />
-          </div>
-          <button
-            type="submit"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-accent text-white font-semibold hover:bg-[#3B4EE6] transition-colors"
-          >
-            Écrire le message dans ma messagerie
-          </button>
-          <p aria-live="polite" className="text-sm text-parchment/70 min-h-[1.25rem]">
-            {prepare && 'Votre messagerie s’est ouverte avec le message prêt à envoyer.'}
-          </p>
-        </form>
       </div>
     </section>
   );

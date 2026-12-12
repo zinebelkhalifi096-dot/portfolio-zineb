@@ -1,7 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/reem-kufi/arabic-500.css';
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/fraunces/soft-italic.css';
+import '@fontsource-variable/figtree';
 import App from './App.jsx';
 import './index.css';
 
