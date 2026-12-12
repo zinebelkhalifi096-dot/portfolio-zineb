@@ -13,7 +13,7 @@ export const personalInfo = {
   github: 'https://github.com/zinebelkhalifi096-dot',
   linkedin: 'https://www.linkedin.com/in/zineb-e-865826288/',
   cvPath: '/cv-zineb-el-khalifi.pdf',
-  profilePhoto: '/photo.jpeg',
+  profilePhoto: '/photo-zineb.webp',
   stageInfo: 'Disponible pour un stage PFE – février 2027',
 };
 
