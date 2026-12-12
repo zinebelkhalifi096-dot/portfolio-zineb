@@ -797,6 +797,58 @@ export const projects = [
         tags: ['Mobile', 'UI/UX'],
       },
     ],
+  },
+  {
+    title: 'Vox : cahier d\'écoute',
+    category: 'IA',
+    secondaryCategory: 'Web',
+    shortDescription: "Application qui écoute une conversation au micro, reconnaît qui parle, transcrit en français, anglais et darija, et mesure le niveau sonore en dB, entièrement en local.",
+    summary: "Vox analyse en temps réel une conversation captée au micro, par exemple en classe. Un détecteur de parole (Silero VAD) découpe les prises de parole, puis chaque segment est attribué à une personne enregistrée grâce à son empreinte vocale (SpeechBrain ECAPA), ou écarté comme bruit ou voix inconnue.\nLa transcription utilise faster-whisper (jusqu'à large-v3-turbo) avec un modèle darija dédié et une détection automatique de la langue. Sur carte graphique, 12 secondes d'audio sont transcrites en 2 secondes. Chaque phrase est comparée au sujet du cours pour repérer les passages hors sujet, et un sonomètre affiche le niveau sonore en dB.\nLa reconnaissance des voix a été évaluée entre deux sessions d'enregistrement : 87 % des phrases sont attribuées à la bonne personne. Les erreurs se corrigent dans l'interface et servent à réentraîner le modèle. Aucune donnée ne quitte l'ordinateur.",
+    tags: ['Python', 'FastAPI', 'React', 'Vite', 'faster-whisper', 'SpeechBrain', 'Silero VAD', 'PyTorch', 'CUDA'],
+    github: 'https://github.com/zinebelkhalifi096-dot/detecteur-bruit',
+    demo: '',
+    images: [
+      {
+        src: '/projects/vox/01-ecoute-sonometre.png',
+        title: 'Écoute en direct',
+        caption: 'Sonomètre en dB, signal et répartition de la parole.',
+        description: "Page d'écoute : le niveau sonore s'affiche en grand quand quelqu'un parle, sur une échelle de 30 à 100 dB découpée en zones (calme, conversation, voix forte, bruyant). En dessous, l'historique du signal, la probabilité de parole et le niveau moyen ; à droite, la part de parole de chaque personne. Données de démonstration.",
+        alt: "Page d'écoute de Vox avec sonomètre en décibels et répartition de la parole par personne.",
+        tags: ['React', 'FastAPI', 'Silero VAD'],
+      },
+      {
+        src: '/projects/vox/02-transcriptions.png',
+        title: 'Transcription en cahier',
+        caption: 'Qui parle, ce qui est dit, et à quel niveau.',
+        description: "La conversation s'écrit sur une page réglée : l'heure dans la marge rouge, une couleur d'encre par personne, la langue, la confiance et le niveau en dB de chaque phrase. Les phrases liées au sujet sont cochées, les autres annotées « hors sujet ». Le bouton « Corriger » ajoute un extrait mal reconnu à l'entraînement.",
+        alt: "Transcription multilingue français, anglais et darija présentée comme une page de cahier.",
+        tags: ['faster-whisper', 'Darija', 'React'],
+      },
+      {
+        src: '/projects/vox/03-accueil.png',
+        title: "Vue d'ensemble",
+        caption: 'Sujet du cours, indicateurs et statistiques de session.',
+        description: "Page d'accueil avec la date et le sujet du cours, quatre indicateurs (niveau sonore, détection de parole, dernière personne identifiée, dernière transcription) et la répartition des segments entre voix identifiées et bruit.",
+        alt: "Tableau de bord de Vox avec le sujet du cours et les statistiques de la session.",
+        tags: ['React', 'Sentence Transformers'],
+      },
+      {
+        src: '/projects/vox/04-locutrices.png',
+        title: 'Reconnaissance des voix',
+        caption: 'Profils vocaux, confiance et réentraînement.',
+        description: "Personne en train de parler, liste des profils enregistrés avec leur langue habituelle et leur niveau moyen en dB, confiance du modèle pour chaque phrase et bouton de réentraînement après corrections.",
+        alt: "Page de reconnaissance des voix avec profils, confiance et réentraînement.",
+        tags: ['SpeechBrain', 'PyTorch', 'Python'],
+      },
+      {
+        src: '/projects/vox/05-reglages.png',
+        title: 'Réglages',
+        caption: 'Seuils, sensibilité et calibrage du micro.',
+        description: "Seuils d'alerte en dB, sensibilité du détecteur de voix, confiance minimale, seuil de bruit, pause de fin de phrase et calibrage du micro, appliqués en direct sans redémarrer. Le panneau rappelle aussi que toutes les données restent sur l'ordinateur.",
+        alt: "Page des réglages de Vox avec les seuils et le calibrage du micro.",
+        tags: ['FastAPI', 'React'],
+      },
+    ],
   },];
 
 // ─── Formation ───────────────────────────────────────────────────────────────
